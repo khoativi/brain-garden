@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'preact/hooks';
-import { atlasImageUrl, loadAtlas, type AtlasManifest } from './atlas';
+import { atlasImageUrl, getLoadedAtlas, loadAtlas, type AtlasManifest } from './atlas';
 
 interface Props { spriteId: string; size?: number | string; aspectRatio?: number; label?: string; class?: string }
 export function Sprite({ spriteId, size = 64, aspectRatio, label, class: className }: Props) {
   const [atlasId, frameId] = spriteId.split('/');
-  const [manifest, setManifest] = useState<AtlasManifest>();
+  const [manifest, setManifest] = useState<AtlasManifest | undefined>(() => getLoadedAtlas(atlasId));
   useEffect(() => {
     let active = true;
     loadAtlas(atlasId).then(value => { if (active) setManifest(value); }, () => { if (active) setManifest(undefined); });
     return () => { active = false; };
   }, [atlasId]);
-  const current = manifest?.id === atlasId ? manifest : undefined;
+  const current = manifest?.id === atlasId ? manifest : getLoadedAtlas(atlasId);
   const frame = current?.frames[frameId];
   const realRatio = frame ? frame.w / frame.h : 1;
   const ratio = aspectRatio && aspectRatio > 0 ? aspectRatio : realRatio;

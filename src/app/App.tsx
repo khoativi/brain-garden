@@ -6,11 +6,11 @@ import { SettingsDialog } from './SettingsDialog';
 import { Home } from '../pages/Home';
 import { Progress } from '../pages/Progress';
 import { Play } from '../pages/Play';
-import { initializeSettings, settings } from '../core/settings/settings';
+import { settings } from '../core/settings/settings';
 import { audioSources } from '../core/audio/sources';
 import { audioService } from '../core/audio/AudioService';
-import { preloadAtlas } from '../components/sprite/atlas';
 import { connectStorage } from '../core/storage/repository';
+import { SplashScreen, useStartup } from './SplashScreen';
 
 function FormerDailyRoute() {
   const search = new URLSearchParams(useSearch());
@@ -22,11 +22,8 @@ export function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   useEffect(() => {
     const disconnectStorage = connectStorage();
-    void initializeSettings();
     audioService.configure(audioSources);
     audioService.connect();
-    void preloadAtlas('common');
-    void preloadAtlas('controls');
     const dispose = effect(() => {
       document.documentElement.dataset.theme = settings.value.theme;
       document.documentElement.dataset.reducedMotion = String(settings.value.reducedMotion);
@@ -34,6 +31,9 @@ export function App() {
     });
     return () => { disconnectStorage(); audioService.disconnect(); dispose(); };
   }, []);
+
+  const startup = useStartup();
+  if (!startup.ready) return <SplashScreen {...startup} />;
 
   return <Switch>
     <Route path="/play/:gameId">{params => <Play gameId={params.gameId} />}</Route>

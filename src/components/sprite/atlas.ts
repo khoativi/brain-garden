@@ -9,6 +9,9 @@ interface AtlasIndex { version: number; atlases: Record<string, string> }
 const base = assetUrl('assets/sprites/');
 let indexPromise: Promise<AtlasIndex> | undefined;
 const atlases = new Map<string, Promise<AtlasManifest>>();
+const loadedAtlases = new Map<string, { manifest: AtlasManifest; image: HTMLImageElement }>();
+
+export function getLoadedAtlas(id: string) { return loadedAtlases.get(id)?.manifest; }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -52,9 +55,15 @@ function parseManifest(value: unknown, expectedId: string): AtlasManifest {
   return { version, id, image, width, height, pixelRatio, frames: parsedFrames };
 }
 async function fetchJson(url: string, cache?: RequestCache): Promise<unknown> {
-  const response = await fetch(url, { cache });
-  if (!response.ok) throw new Error(`Asset unavailable: ${url}`);
-  return response.json();
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 15_000);
+  try {
+    const response = await fetch(url, { cache, signal: controller.signal });
+    if (!response.ok) throw new Error(`Asset unavailable: ${url}`);
+    return await response.json();
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 export function atlasImageUrl(manifest: AtlasManifest) { return base + manifest.image; }
 export function loadAtlas(id: string): Promise<AtlasManifest> {
@@ -69,6 +78,7 @@ export function loadAtlas(id: string): Promise<AtlasManifest> {
     const image = new Image();
     image.src = atlasImageUrl(manifest);
     await image.decode();
+    loadedAtlases.set(id, { manifest, image });
     return manifest;
   }).catch(error => { atlases.delete(id); throw error; });
   atlases.set(id, pending);

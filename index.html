@@ -4,9 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>BrainGarden</title>
+    <!-- Critical splash styles are available before the application bundle. -->
+    <style>
+      body { margin: 0; }
+      .startup-screen {
+        box-sizing: border-box; min-height: 100vh; min-height: 100dvh;
+        display: grid; place-items: center; padding: 24px;
+        background: radial-gradient(ellipse at 50% 35%, #f0e6fb, transparent 65%), #fcf6f3;
+        color: #23165f; font-family: "Nunito Variable", system-ui, sans-serif;
+        text-align: center;
+      }
+      .startup-content { width: min(100%, 360px); }
+      .startup-logo { display: block; width: min(100%, 310px); height: auto; margin: 0 auto; }
+      .startup-tagline { margin: 16px 0 32px; font-size: 1rem; font-weight: 700; }
+      .startup-progress { height: 15px; border-radius: 9999px; overflow: hidden; background: #e6d9ef; box-shadow: inset 0 2px 4px #6326ac20; }
+      .startup-progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #8b43d9, #b77ae9); box-shadow: inset 0 2px 4px #ffffff55; transition: width 180ms ease; }
+      .startup-status { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: max(.875rem, 14px); color: #51476e; text-align: left; }
+      .startup-status strong { color: #5623ad; font-variant-numeric: tabular-nums; }
+      @media (prefers-reduced-motion: reduce) { .startup-progress-fill { transition: none; } }
+      :root[data-reduced-motion="true"] .startup-progress-fill { transition: none; }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <main class="startup-screen" aria-label="BrainGarden đang khởi động">
+        <div class="startup-content">
+          <img class="startup-logo" src="%BASE_URL%brand/logo.svg" width="466" height="112" alt="BrainGarden" />
+          <p class="startup-tagline">Mỗi ngày một chút, trí não thêm khỏe.</p>
+          <div class="startup-progress" role="progressbar" aria-label="Đang khởi động"><div class="startup-progress-fill"></div></div>
+          <div class="startup-status"><span>Đang khởi động...</span><strong>0%</strong></div>
+          <noscript><p>Vui lòng bật JavaScript để sử dụng BrainGarden.</p></noscript>
+        </div>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
