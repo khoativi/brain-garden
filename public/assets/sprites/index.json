@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "atlases": {
+    "common": "common.18e2aba76406.json",
+    "controls": "controls.b34130dcd30e.json",
+    "effects": "effects.a75afeeafe00.json",
+    "maze": "maze.febdf651faac.json",
+    "memory": "memory.be89ba0282be.json",
+    "reaction": "reaction.b39c7fd0f388.json",
+    "thumbnails": "thumbnails.8d4da193ddd1.json"
+  }
+}

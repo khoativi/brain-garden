@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "reaction",
+  "image": "reaction.b39c7fd0f388.webp",
+  "width": 400,
+  "height": 200,
+  "pixelRatio": 2,
+  "frames": {
+    "rabbit": {
+      "x": 4,
+      "y": 4,
+      "w": 192,
+      "h": 192
+    },
+    "target": {
+      "x": 204,
+      "y": 4,
+      "w": 192,
+      "h": 192
+    }
+  }
+}

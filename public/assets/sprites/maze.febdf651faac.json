@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "maze",
+  "image": "maze.febdf651faac.webp",
+  "width": 400,
+  "height": 400,
+  "pixelRatio": 2,
+  "frames": {
+    "goal": {
+      "x": 4,
+      "y": 4,
+      "w": 192,
+      "h": 192
+    },
+    "plant": {
+      "x": 204,
+      "y": 4,
+      "w": 192,
+      "h": 192
+    },
+    "player": {
+      "x": 4,
+      "y": 204,
+      "w": 192,
+      "h": 192
+    }
+  }
+}

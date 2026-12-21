@@ -1,0 +1,1 @@
+Các WAV là âm thanh tổng hợp nguyên gốc của BrainGarden, tạo từ sóng sin và họa âm ngắn. Có 11 hiệu ứng riêng biệt và một vòng nhạc 8 giây. Source có thể thay thế bằng asset được cấp phép với cùng tên file. Runtime sử dụng bản sao tại public/assets/audio.

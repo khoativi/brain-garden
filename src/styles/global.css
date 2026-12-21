@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-background: #fcf6f3;
+  --color-surface: #ffffff;
+  --color-primary: #8b43d9;
+  --color-primary-strong: #5623ad;
+  --color-primary-soft: #f0e6fb;
+  --color-ink: #23165f;
+  --color-title: #2d097d;
+  --color-muted: #51476e;
+  --color-line: #e6d9ef;
+  --color-memory: #704bb7;
+  --color-focus: #2568a9;
+  --color-logic: #a64a17;
+  --color-math: #237044;
+  --color-reaction: #996500;
+  --color-spatial: #0e6964;
+  --color-success: #1e7542;
+  --color-danger: #bc3547;
+  --color-warning: #996500;
+  --color-lavender: #f6eefb;
+  --color-sunlit: #ffdc73;
+  --color-sunlit-ink: #5b3b13;
+  --color-button: #d9c7f3;
+  --font-sans: "Nunito Variable", "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-sm: max(0.875rem, 14px);
+  --text-sm--line-height: 1.35;
+  --spacing: 0.25rem;
+  --radius-control: 0.875rem;
+  --radius-panel: 1.375rem;
+  --radius-pill: 9999px;
+  --shadow-soft: 0 3px 5px #a56c8130, 0 6px 12px #62446c0b;
+  --shadow-raised: inset 0 1.5px 3px #ffffff55, inset 0 -2px 3px #6326ac30, 0 3px 5px #6136a733;
+  --shadow-button: inset 0 2px 4px #ffffffc9, inset 0 -2px 4px #ad8cd52b, 0 3px 5px #764dbb2e;
+  --shadow-primary-button: inset 0 2px 4px #ffffff60, inset 0 -3px 4px #54219c45, 0 3px 5px #6f38af40;
+  --shadow-success-button: inset 0 2px 4px #ffffff79, inset 0 -3px 4px #137f1445, 0 3px 6px #4a9a2838;
+  --shadow-danger-button: inset 0 2px 4px #ffffffd9, inset 0 -3px 4px #d57b982e, 0 3px 5px #c33c4a26;
+  --shadow-gold-button: inset 0 2px 4px #ffffff9c, inset 0 -3px 4px #d8912438, 0 3px 6px #a8793038;
+}
+
+/* Dynamic theme and category tokens are shared by sprite-backed UI and game stages. */
+:root {
+  --motion-press: 100ms;
+  --motion-enter: 180ms;
+  --motion-flip: 220ms;
+  --touch-size: 44px;
+  --garden-image: url('/assets/backgrounds/garden.webp');
+  --hero-background: radial-gradient(ellipse at 50% 70%,#7959bc,transparent 75%),linear-gradient(125deg,#8252d6,#c48df4);
+}
+:root[data-theme="night"] {
+  --garden-image: url('/assets/backgrounds/night.webp');
+  --hero-background: radial-gradient(ellipse at 50% 70%,#423491,transparent 75%),linear-gradient(125deg,#363383,#6d52b2);
+}
+:root[data-theme="sunset"] {
+  --garden-image: url('/assets/backgrounds/sunset.webp');
+  --hero-background: radial-gradient(ellipse at 50% 70%,#a65b92,transparent 75%),linear-gradient(125deg,#b56aa2,#dc8a8f);
+}
+[data-category="memory"] { --category-color: var(--color-memory); }
+[data-category="focus"] { --category-color: var(--color-focus); }
+[data-category="logic"] { --category-color: var(--color-logic); }
+[data-category="math"] { --category-color: var(--color-math); }
+[data-category="reaction"] { --category-color: var(--color-reaction); }
+[data-category="spatial"] { --category-color: var(--color-spatial); }
+
+@custom-variant short-landscape {
+  @media (max-height: 450px) and (orientation: landscape) { @slot; }
+}
+@custom-variant short-desktop {
+  @media (min-width: 1061px) and (max-height: 810px) { @slot; }
+}
+@custom-variant stage-wide {
+  @media (min-width: 1140px) and (min-height: 620px) { @slot; }
+}
+
+@layer base {
+  body { @apply m-0 min-w-0 bg-background font-sans text-base font-semibold leading-normal text-ink; }
+  small { @apply text-sm; }
+  button, a, input { @apply touch-manipulation; }
+  button { @apply cursor-pointer; }
+  button:disabled { @apply cursor-default; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-primary-strong; }
+  h1, h2, h3 { @apply font-extrabold leading-tight text-title; }
+}

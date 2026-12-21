@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "thumbnails",
+  "image": "thumbnails.8d4da193ddd1.webp",
+  "width": 1560,
+  "height": 792,
+  "pixelRatio": 2,
+  "frames": {
+    "maze": {
+      "x": 4,
+      "y": 4,
+      "w": 512,
+      "h": 256
+    },
+    "memory-cards": {
+      "x": 524,
+      "y": 4,
+      "w": 512,
+      "h": 256
+    },
+    "number-order": {
+      "x": 1044,
+      "y": 4,
+      "w": 512,
+      "h": 256
+    },
+    "odd-one-out": {
+      "x": 4,
+      "y": 268,
+      "w": 512,
+      "h": 256
+    },
+    "pattern": {
+      "x": 524,
+      "y": 268,
+      "w": 512,
+      "h": 256
+    },
+    "position-memory": {
+      "x": 1044,
+      "y": 268,
+      "w": 512,
+      "h": 256
+    },
+    "quick-math": {
+      "x": 4,
+      "y": 532,
+      "w": 512,
+      "h": 256
+    },
+    "reaction": {
+      "x": 524,
+      "y": 532,
+      "w": 512,
+      "h": 256
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "BrainGarden",
+  "title": "BrainGarden – Trò chơi trí tuệ dành cho cả gia đình",
+  "tagline": "Mỗi ngày một chút, trí não thêm khỏe.",
+  "description": "Khám phá BrainGarden với 8 trò chơi trí tuệ, 80 cấp độ và thử thách mỗi ngày. Luyện tập trí nhớ, tư duy logic, tính toán và phản xạ miễn phí, không cần đăng nhập.",
+  "locale": "vi",
+  "ogLocale": "vi_VN",
+  "themeColor": "#fcf6f3",
+  "ogImage": "og-image.png",
+  "ogImageAlt": "BrainGarden, sân chơi trí tuệ dành cho cả gia đình với 8 trò chơi và 80 cấp độ.",
+  "version": "1.1.0"
+}

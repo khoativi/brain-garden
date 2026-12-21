@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "effects",
+  "image": "effects.a75afeeafe00.webp",
+  "width": 200,
+  "height": 200,
+  "pixelRatio": 2,
+  "frames": {
+    "spark": {
+      "x": 4,
+      "y": 4,
+      "w": 192,
+      "h": 192
+    }
+  }
+}

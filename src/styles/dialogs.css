@@ -1,0 +1,31 @@
+/* Native range styling uses browser-specific pseudo-elements. */
+.volume-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#a151ef var(--volume),#dfd0f3 var(--volume));
+  box-shadow: inset 0 1px 2px #9373c454;
+}
+.volume-range::-moz-range-track {
+  height: 10px;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#a151ef var(--volume),#dfd0f3 var(--volume));
+  box-shadow: inset 0 1px 2px #9373c454;
+}
+.volume-range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #d0b5ed;
+  background: white;
+  box-shadow: 0 2px 3px #896ac338;
+}
+.volume-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #d0b5ed;
+  background: white;
+  box-shadow: 0 2px 3px #896ac338;
+}
